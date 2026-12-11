@@ -26,6 +26,7 @@ class StoreTugasRequest extends FormRequest
             'mata_kuliah' => ['required', 'string', 'max:100'],
             'judul' => ['required', 'string', 'max:150'],
             'deadline' => ['required', 'date'],
+            'kesulitan' => ['required', 'integer', 'between:1,3'],
         ];
     }
 
@@ -41,6 +42,9 @@ class StoreTugasRequest extends FormRequest
             'judul.max' => 'Judul tugas maksimal 150 karakter.',
             'deadline.required' => 'Deadline wajib diisi.',
             'deadline.date' => 'Deadline harus berupa tanggal yang valid.',
+            'kesulitan.required' => 'Kesulitan wajib dipilih.',
+            'kesulitan.integer' => 'Kesulitan harus berupa angka.',
+            'kesulitan.between' => 'Kesulitan harus bernilai 1 (Mudah), 2 (Sedang), atau 3 (Sulit).',
         ];
     }
 
@@ -53,6 +57,7 @@ class StoreTugasRequest extends FormRequest
             'mata_kuliah' => 'mata kuliah',
             'judul' => 'judul',
             'deadline' => 'deadline',
+            'kesulitan' => 'kesulitan',
         ];
     }
 }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ingat Tugas">
+    <defs>
+        <linearGradient id="latar" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#3c31c4"/>
+            <stop offset=".5" stop-color="#5b4df0"/>
+            <stop offset="1" stop-color="#7f6bff"/>
+        </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="16" fill="url(#latar)"/>
+    <path d="M22 12h16l6 6v30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z" fill="#fff"/>
+    <path d="M38 12v6h6Z" fill="#dedbff"/>
+    <path d="M25 34.5l5.5 5.5L42 27" fill="none" stroke="#5b4df0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

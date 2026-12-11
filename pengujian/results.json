@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:8000",
+  "tanggal": null,
+  "browser": "Chromium 156.0.8078.4",
+  "results": [
+    {
+      "id": "BB-01",
+      "deadline": "2026-12-13",
+      "sisa": 2,
+      "harapan": "Mendesak",
+      "aktual": "Mendesak",
+      "error": null,
+      "screenshot": "BB-01.png",
+      "rowText": "IPPL Uji BVA 13 Des 2026 2 · Sedang Mendesak Selesai Edit Hapus",
+      "deleted": true
+    },
+    {
+      "id": "BB-02",
+      "deadline": "2026-12-14",
+      "sisa": 3,
+      "harapan": "Mendesak",
+      "aktual": "Mendesak",
+      "error": null,
+      "screenshot": "BB-02.png",
+      "rowText": "IPPL Uji BVA 14 Des 2026 2 · Sedang Mendesak Selesai Edit Hapus",
+      "deleted": true
+    },
+    {
+      "id": "BB-03",
+      "deadline": "2026-12-15",
+      "sisa": 4,
+      "harapan": "Aman",
+      "aktual": "Aman",
+      "error": null,
+      "screenshot": "BB-03.png",
+      "rowText": "IPPL Uji BVA 15 Des 2026 2 · Sedang Aman Selesai Edit Hapus",
+      "deleted": true
+    }
+  ]
+}

@@ -28,6 +28,7 @@ class TugasFactory extends Factory
             ]),
             'judul' => fake()->sentence(3),
             'deadline' => now()->addDays(fake()->numberBetween(1, 14))->toDateString(),
+            'kesulitan' => fake()->numberBetween(1, 3),
             'selesai' => false,
         ];
     }
