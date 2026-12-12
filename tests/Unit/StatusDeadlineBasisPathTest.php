@@ -36,7 +36,8 @@ class StatusDeadlineBasisPathTest extends TestCase
             'berkas' => 'app/Support/StatusDeadline.php',
             'hari_ini_parameter' => self::HARI_INI,
             'php' => PHP_VERSION,
-            'sumber_jejak' => 'SALINAN berinstrumentasi Tests\\Support\\StatusDeadlineInstrumented (Xdebug/PCOV tidak terpasang)',
+            'sumber_jejak' => 'SALINAN berinstrumentasi Tests\\Support\\StatusDeadlineInstrumented (jejak simpul; cakupan baris diukur Xdebug)',
+            'xdebug' => phpversion('xdebug') ?: 'tidak ada',
             'waktu' => date('c'),
             'jalur' => self::$rekaman,
         ];

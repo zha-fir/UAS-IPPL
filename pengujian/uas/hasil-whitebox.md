@@ -72,9 +72,12 @@ Nomor simpul tidak berubah; hanya nomor baris bergeser.
 | 13 | 45 | `return self::hasil(self::AMAN, 'secondary')` (default) |
 | 14 | 47 | Keluar fungsi |
 
-Graphviz tidak terpasang di mesin ini, jadi `graph.png` tidak dibuat.
-File sumber graf ada di `pengujian/uas/graph.dot` dan bisa dirender dengan
-`dot -Tpng pengujian/uas/graph.dot -o pengujian/uas/graph.png` jika Graphviz tersedia.
+File sumber graf ada di `pengujian/uas/graph.dot`. Gambar `pengujian/uas/graph.png`
+dibuat dari file itu dengan Graphviz 16.1.3:
+
+```
+dot -Tpng pengujian/uas/graph.dot -o pengujian/uas/graph.png
+```
 
 ## 4. Daftar semua sisi
 
@@ -138,16 +141,16 @@ P2 menguji deadline lewat.
 
 ### Cara jejak direkam (bukan karangan)
 
-- Xdebug **tidak terpasang**, PCOV **tidak terpasang** (`php -m` kosong untuk keduanya).
-- `sebastian/php-code-coverage` tidak ada di `vendor/`, jadi opsi `--coverage-*` PHPUnit tidak bisa dipakai.
-- Karena itu dipakai cara cadangan yang diizinkan tugas: **salinan fungsi berinstrumentasi**
+- Jejak simpul direkam oleh **salinan fungsi berinstrumentasi**
   `tests/Support/StatusDeadlineInstrumented.php`. File itu menyatakan dirinya salinan.
   Salinan mencatat nomor simpul ke `$jejak`, lalu memanggil fungsi asli untuk hasilnya.
 - Setiap test menjalankan salinan (untuk jejak) **dan** fungsi asli (untuk hasil aktual),
   lalu memastikan hasil keduanya identik. Jadi salinan tidak boleh menyimpang dari kode asli.
-- Keluaran mentah: `pengujian/uas/trace.json`. Keluaran perintah test: `pengujian/uas/output-test.txt`.
-- Batasan: yang direkam adalah **cakupan simpul**, bukan line coverage dari mesin coverage.
-  Pemetaan simpul → baris ada di tabel bagian 3.
+- Keluaran mentah jejak: `pengujian/uas/trace.json`.
+- Selain jejak simpul, **cakupan baris** diukur langsung oleh mesin coverage.
+  Xdebug 3.4.0 dipasang dengan `xdebug.mode=coverage`, dan PHPUnit menulis laporan
+  ke teks serta Clover XML (`pengujian/uas/coverage-clover.xml`).
+  Hasilnya ada di bagian 9 dan di `pengujian/uas/output-test-cakupan.txt`.
 
 Jalur yang tidak bisa dijalankan: **tidak ada**. Kelima jalur dapat dijalankan karena
 semua kondisi pada kode bisa dicapai dengan masukan tanggal biasa.
@@ -161,8 +164,9 @@ yang diterima fungsi (`DateTimeInterface`, jadi zona waktu bisa berbeda).
 
 Bila `deadline` dan `hariIni` memakai zona waktu dengan offset berbeda, selisih dua
 tengah malam bisa berupa pecahan hari. Contoh: deadline `2026-12-11 00:00 UTC` dan
-hari ini `2026-12-12 08:00 WITA` menghasilkan selisih **−0,33 hari**. Cast `(int)`
-memotong ke arah nol, jadi hasilnya `0`, dan fungsi mengembalikan **"Hari ini"**,
+hari ini `2026-12-12 08:00 WITA` menghasilkan selisih **−16 jam** (kurang dari satu
+hari penuh, ≈ −0,67 hari). Cast `(int)`
+memotong pecahan ke arah nol, jadi hasilnya `0`, dan fungsi mengembalikan **"Hari ini"**,
 padahal tanggal deadline (11 Desember) sudah lewat dari 12 Desember. Aturan
 seharusnya: **Terlambat**.
 
@@ -230,22 +234,49 @@ Test lama `tests/Unit/StatusDeadlineTest.php` juga dijalankan ulang: **9 passed*
 - Cakupan simpul: **14/14 = 100%**
 - Cakupan jalur basis: **5/5 = 100%**
 
+### Cakupan baris (diukur mesin coverage)
+
+Perintah:
+
+```
+php vendor/bin/phpunit tests/Unit/StatusDeadlineBasisPathTest.php \
+  tests/Unit/StatusDeadlineTest.php \
+  --coverage-text --coverage-clover pengujian/uas/coverage-clover.xml
+```
+
+Ringkasan `App\Support\StatusDeadline`:
+
+| Ukuran | Hasil |
+|---|---|
+| Methods | 100.00% (2/2) |
+| Lines / statements | **100.00% (17/17)** |
+
+Tidak ada baris yang tidak tereksekusi. Rincian per baris ada di
+`pengujian/uas/coverage-clover.xml`. Jumlah hitungan per baris di berkas itu
+bergantung pada berapa test yang dijalankan dalam satu perintah (15 test pada
+jalankan terakhir), jadi yang dipakai di laporan ini hanya ringkasan 17/17.
+
 ## 10. Commit
 
-Branch: `uas`. Satu commit berisi perbaikan kode, test, bukti, dan laporan ini.
-Pesan commit: `Uji whitebox basis path untuk StatusDeadline`. Hash lengkap: `git log -1` pada branch `uas`.
+Branch: `uas`. Ada dua commit:
+
+1. `Uji whitebox basis path untuk StatusDeadline` — perbaikan kode, test, bukti, laporan awal.
+2. `Pasang Xdebug dan Graphviz untuk cakupan baris penuh` — pemasangan alat, cakupan baris, `graph.png`.
+
+Hash lengkap: `git log --oneline` pada branch `uas`.
 
 ## 11. Versi dan alat
 
 | Alat | Versi / keterangan |
 |---|---|
-| PHP | 8.4.27 (ZTS, Windows) |
-| Laravel | 13.17 |
-| PHPUnit | 12.5.12 |
+| PHP | 8.4.27 (ZTS, VS17, x64, Laragon) |
+| Laravel | 13.46.0 |
+| PHPUnit | 12.5.48 |
 | Carbon | 3.15.2 |
-| Coverage driver | Xdebug: tidak ada, PCOV: tidak ada, php-code-coverage: tidak ada |
+| Coverage driver | Xdebug 3.4.0 (`xdebug.mode=coverage`), PCOV: tidak ada |
+| Library coverage | phpunit/php-code-coverage 12.5.8 |
 | Jejak simpul | salinan berinstrumentasi `tests/Support/StatusDeadlineInstrumented.php` |
-| Graphviz | tidak terpasang (`dot` tidak ditemukan); `graph.dot` disediakan |
+| Graphviz | 16.1.3 (portable, `C:\laragon\bin\graphviz\Graphviz-16.1.3-win64\bin`) |
 | Shell | Git Bash di Windows |
 
 Perintah test:
@@ -253,4 +284,26 @@ Perintah test:
 ```
 php artisan test --compact tests/Unit/StatusDeadlineBasisPathTest.php
 php artisan test --compact tests/Unit/StatusDeadlineTest.php
+php vendor/bin/phpunit tests/Unit/StatusDeadlineBasisPathTest.php tests/Unit/StatusDeadlineTest.php \
+  --coverage-text --coverage-clover pengujian/uas/coverage-clover.xml
 ```
+
+## 12. Alat yang dipasang untuk pengujian menyeluruh
+
+Sebelumnya dua batasan menghalangi pengujian menyeluruh. Keduanya sudah dipasang.
+
+| Batasan | Tindakan | Bukti |
+|---|---|---|
+| Tidak ada pengukur cakupan baris | Pasang Xdebug 3.4.0 untuk PHP 8.4 ZTS VS17 x64 di `ext/` PHP Laragon, lalu tambah `zend_extension` + `xdebug.mode=coverage` di `php.ini` | `php -m` menampilkan Xdebug; PHPUnit menulis `--coverage-text` |
+| Tidak ada Graphviz | Pasang Graphviz 16.1.3 versi portable (tanpa admin) di `C:\laragon\bin\graphviz` | `dot -V` = 16.1.3; `graph.png` terbentuk |
+
+Catatan pemasangan:
+
+- `php.ini` asli dicadangkan ke `php.ini.bak-sebelum-whitebox`.
+- PCOV tidak dipakai karena PCOV tidak mendukung PHP ZTS. Xdebug mendukung ZTS.
+- Graphviz resmi lewat `winget` gagal (`0x800704c7`, butuh izin admin), jadi dipakai
+  arsip ZIP resmi dari GitLab Graphviz. Tidak perlu hak admin.
+- Dampak ke kecepatan: Xdebug memperlambat test (6 test menjadi sekitar 15 detik
+  pada jalankan pertama). Hasil test tidak berubah: tetap lulus.
+- Cakupan baris hanya dihitung untuk `app/Support/StatusDeadline.php`; angka
+  ringkasan global (13,19%) bukan sasaran uji ini.

@@ -1,0 +1,26 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.27 with Xdebug 3.4.0
+Configuration: D:\proyek ippl\KELARIN-v2\phpunit.xml
+
+...............                                                   15 / 15 (100%)
+
+Time: 00:01.988, Memory: 42.00 MB
+
+[30;42mOK (15 tests, 41 assertions)[0m
+
+Generating code coverage report in Clover XML format ... done [00:00.021]
+
+
+[1;37;40mCode Coverage Report:     [0m
+[1;37;40m  2026-12-12 20:21:13     [0m
+[1;37;40m                          [0m
+[1;37;40m Summary:                 [0m
+[37;41m  Classes: 28.57% (2/7)   [0m
+[37;41m  Methods: 16.67% (4/24)  [0m
+[37;41m  Lines:   13.19% (19/144)[0m
+
+App\Providers\AppServiceProvider
+  [30;42mMethods: 100.00% ( 2/ 2)[0m   [30;42mLines: 100.00% (  2/  2)[0m
+App\Support\StatusDeadline
+  [30;42mMethods: 100.00% ( 2/ 2)[0m   [30;42mLines: 100.00% ( 17/ 17)[0m

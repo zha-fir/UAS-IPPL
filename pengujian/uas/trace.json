@@ -3,8 +3,9 @@
     "berkas": "app/Support/StatusDeadline.php",
     "hari_ini_parameter": "2026-12-12",
     "php": "8.4.27",
-    "sumber_jejak": "SALINAN berinstrumentasi Tests\\Support\\StatusDeadlineInstrumented (Xdebug/PCOV tidak terpasang)",
-    "waktu": "2026-12-12T19:53:33+08:00",
+    "sumber_jejak": "SALINAN berinstrumentasi Tests\\Support\\StatusDeadlineInstrumented (jejak simpul; cakupan baris diukur Xdebug)",
+    "xdebug": "3.4.0",
+    "waktu": "2026-12-12T20:21:12+08:00",
     "jalur": [
         {
             "jalur": "P1",
