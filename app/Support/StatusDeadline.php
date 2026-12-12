@@ -31,9 +31,12 @@ final class StatusDeadline
             return self::hasil(self::SELESAI, 'success');
         }
 
-        $tanggalDeadline = CarbonImmutable::parse($deadline)->startOfDay();
-        $tanggalHariIni = CarbonImmutable::parse($hariIni)->startOfDay();
-        $selisihHari = (int) $tanggalHariIni->diffInDays($tanggalDeadline, false);
+        $tanggalDeadline = CarbonImmutable::parse($deadline)->toDateString();
+        $tanggalHariIni = CarbonImmutable::parse($hariIni)->toDateString();
+        $selisihHari = (int) CarbonImmutable::parse($tanggalHariIni)->diffInDays(
+            CarbonImmutable::parse($tanggalDeadline),
+            false,
+        );
 
         return match (true) {
             $selisihHari < 0 => self::hasil(self::TERLAMBAT, 'danger'),

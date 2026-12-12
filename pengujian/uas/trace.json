@@ -1,0 +1,212 @@
+{
+    "fungsi": "App\\Support\\StatusDeadline::untuk",
+    "berkas": "app/Support/StatusDeadline.php",
+    "hari_ini_parameter": "2026-12-12",
+    "php": "8.4.27",
+    "sumber_jejak": "SALINAN berinstrumentasi Tests\\Support\\StatusDeadlineInstrumented (Xdebug/PCOV tidak terpasang)",
+    "waktu": "2026-12-12T19:53:33+08:00",
+    "jalur": [
+        {
+            "jalur": "P1",
+            "deadline": "2026-12-20",
+            "hari_ini": "2026-12-12",
+            "selesai": true,
+            "sisa_hari": 8,
+            "masukan": {
+                "deadline": "2026-12-20",
+                "selesai": true,
+                "hariIni": "2026-12-12"
+            },
+            "harapan_status": "Selesai",
+            "aktual": {
+                "status": "Selesai",
+                "badge": "success",
+                "peringatan": false
+            },
+            "harapan_simpul": [
+                1,
+                2,
+                3,
+                14
+            ],
+            "simpul_dilewati": [
+                1,
+                2,
+                3,
+                14
+            ],
+            "simpul_sesuai_harapan": true,
+            "aktual_sama_dengan_salinan": true
+        },
+        {
+            "jalur": "P2",
+            "deadline": "2026-12-11",
+            "hari_ini": "2026-12-12",
+            "selesai": false,
+            "sisa_hari": -1,
+            "masukan": {
+                "deadline": "2026-12-11",
+                "selesai": false,
+                "hariIni": "2026-12-12"
+            },
+            "harapan_status": "Terlambat",
+            "aktual": {
+                "status": "Terlambat",
+                "badge": "danger",
+                "peringatan": true
+            },
+            "harapan_simpul": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                14
+            ],
+            "simpul_dilewati": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                14
+            ],
+            "simpul_sesuai_harapan": true,
+            "aktual_sama_dengan_salinan": true
+        },
+        {
+            "jalur": "P3",
+            "deadline": "2026-12-12",
+            "hari_ini": "2026-12-12",
+            "selesai": false,
+            "sisa_hari": 0,
+            "masukan": {
+                "deadline": "2026-12-12",
+                "selesai": false,
+                "hariIni": "2026-12-12"
+            },
+            "harapan_status": "Hari ini",
+            "aktual": {
+                "status": "Hari ini",
+                "badge": "warning",
+                "peringatan": true
+            },
+            "harapan_simpul": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                9,
+                10,
+                14
+            ],
+            "simpul_dilewati": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                9,
+                10,
+                14
+            ],
+            "simpul_sesuai_harapan": true,
+            "aktual_sama_dengan_salinan": true
+        },
+        {
+            "jalur": "P4",
+            "deadline": "2026-12-15",
+            "hari_ini": "2026-12-12",
+            "selesai": false,
+            "sisa_hari": 3,
+            "masukan": {
+                "deadline": "2026-12-15",
+                "selesai": false,
+                "hariIni": "2026-12-12"
+            },
+            "harapan_status": "Mendesak",
+            "aktual": {
+                "status": "Mendesak",
+                "badge": "info",
+                "peringatan": true
+            },
+            "harapan_simpul": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                9,
+                11,
+                12,
+                14
+            ],
+            "simpul_dilewati": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                9,
+                11,
+                12,
+                14
+            ],
+            "simpul_sesuai_harapan": true,
+            "aktual_sama_dengan_salinan": true
+        },
+        {
+            "jalur": "P5",
+            "deadline": "2026-12-16",
+            "hari_ini": "2026-12-12",
+            "selesai": false,
+            "sisa_hari": 4,
+            "masukan": {
+                "deadline": "2026-12-16",
+                "selesai": false,
+                "hariIni": "2026-12-12"
+            },
+            "harapan_status": "Aman",
+            "aktual": {
+                "status": "Aman",
+                "badge": "secondary",
+                "peringatan": false
+            },
+            "harapan_simpul": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                9,
+                11,
+                13,
+                14
+            ],
+            "simpul_dilewati": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7,
+                9,
+                11,
+                13,
+                14
+            ],
+            "simpul_sesuai_harapan": true,
+            "aktual_sama_dengan_salinan": true
+        }
+    ]
+}

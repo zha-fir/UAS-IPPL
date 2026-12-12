@@ -1,0 +1,40 @@
+digraph StatusDeadline {
+    rankdir=TB;
+    node [fontname="Helvetica"];
+    edge [fontname="Helvetica"];
+
+    // Simpul
+    n1  [label="1. Masuk", shape=ellipse];
+    n2  [label="2. if ($selesai)\nbaris 30", shape=diamond];
+    n3  [label="3. return Selesai\nbaris 31", shape=box];
+    n4  [label="4. tanggalDeadline =\ntoDateString()\nbaris 34", shape=box];
+    n5  [label="5. tanggalHariIni =\ntoDateString()\nbaris 35", shape=box];
+    n6  [label="6. selisihHari =\ndiffInDays(...)\nbaris 36-39", shape=box];
+    n7  [label="7. selisihHari < 0\nbaris 42", shape=diamond];
+    n8  [label="8. return Terlambat\nbaris 42", shape=box];
+    n9  [label="9. selisihHari === 0\nbaris 43", shape=diamond];
+    n10 [label="10. return Hari ini\nbaris 43", shape=box];
+    n11 [label="11. selisihHari <= 3\nbaris 44", shape=diamond];
+    n12 [label="12. return Mendesak\nbaris 44", shape=box];
+    n13 [label="13. return Aman (default)\nbaris 45", shape=box];
+    n14 [label="14. Keluar", shape=ellipse];
+
+    // Sisi
+    n1  -> n2;
+    n2  -> n3  [label="Ya"];
+    n2  -> n4  [label="Tidak"];
+    n3  -> n14;
+    n4  -> n5;
+    n5  -> n6;
+    n6  -> n7;
+    n7  -> n8  [label="Ya"];
+    n7  -> n9  [label="Tidak"];
+    n8  -> n14;
+    n9  -> n10 [label="Ya"];
+    n9  -> n11 [label="Tidak"];
+    n10 -> n14;
+    n11 -> n12 [label="Ya"];
+    n11 -> n13 [label="Tidak"];
+    n12 -> n14;
+    n13 -> n14;
+}
