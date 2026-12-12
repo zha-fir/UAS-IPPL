@@ -348,7 +348,23 @@ Database disimpan di `database/database.sqlite`. File ini tidak ikut di-commit k
 
 Aplikasi ini bisa dipasang di hosting gratis InfinityFree dengan beberapa penyesuaian: database memakai **MySQL** (bukan SQLite), seluruh aplikasi diunggah ke `htdocs` dengan `.htaccess` root yang mengarahkan permintaan ke `public`, dan skema database diimpor lewat phpMyAdmin karena tidak ada akses SSH/Artisan.
 
-**Instalasi yang sudah berjalan:** https://kelarin.gt.tc (akun InfinityFree `if0_43659559`, database `if0_43659559_kelarin`).
+### Instalasi yang sudah berjalan
+
+Versi ini sudah dideploy pada akun hosting InfinityFree tersendiri, terpisah dari instalasi KELARIN lama, sehingga keduanya bisa dibuka bersamaan.
+
+| Situs | URL | Akun InfinityFree | Database |
+| --- | --- | --- | --- |
+| **KELARIN-v2** (versi ini) | <https://kelarin-v2.rf.gd> | `if0_43676195` | `if0_43676195_kelarin_v2` (host `sql312.infinityfree.com`) |
+| Alias KELARIN-v2 | <https://neokelarin.rf.gd> | — (redirect 301 ke `kelarin-v2.rf.gd`) | — |
+| KELARIN (versi lama) | <http://kelarin.gt.tc> | `if0_43659559` | `if0_43659559_kelarin` |
+
+Catatan deploy KELARIN-v2:
+
+- Aplikasi diunggah ke `htdocs` sebanyak kurang lebih **6.791 file (27 MB)** tanpa folder `vendor` pengembangan, `tests`, dan `.git`; dependensi dipasang dengan `composer install --no-dev`.
+- `.env` produksi memakai `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://kelarin-v2.rf.gd`, `DB_CONNECTION=mysql`, serta `SESSION_DRIVER=file`, `CACHE_STORE=file`, dan `QUEUE_CONNECTION=sync`.
+- Database dibuat lewat cPanel lalu diimpor dari `database/ingat-tugas-mysql.sql` menggunakan phpMyAdmin (5 query, tabel `tugas` + 7 data contoh).
+- HTTPS aktif otomatis: subdomain gratis InfinityFree memakai sertifikat SSL sistem, jadi tidak perlu memasang sertifikat sendiri.
+- `neokelarin.com` belum bisa dipakai karena domain tersebut belum terdaftar; sebagai gantinya disiapkan alias `neokelarin.rf.gd` yang mengarahkan ke situs utama.
 
 - Panduan langkah demi langkah: [docs/DEPLOY-INFINITYFREE.md](docs/DEPLOY-INFINITYFREE.md)
 - Skema MySQL + data contoh siap impor: [database/ingat-tugas-mysql.sql](database/ingat-tugas-mysql.sql)
